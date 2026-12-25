@@ -336,9 +336,9 @@ footer{margin-top:36px;text-align:center;font-size:14px;font-weight:700}
 <div class="band tint"><div class="wrap">
 <section class="block" id="listen">
 <h2>先聽歌，抓住節奏<span lang="en">Listen first and find the beat</span></h2>
-<div class="pick" id="pick" role="group" aria-label="切換影片"><button type="button" data-v="0" aria-pressed="true">原唱版</button><button type="button" data-v="1" aria-pressed="false">翻唱版</button><button type="button" data-v="2" aria-pressed="false">史詩版</button><button type="button" data-v="3" aria-pressed="false">英文歌詞</button><button type="button" data-v="4" aria-pressed="false">中文歌詞</button><button type="button" data-v="5" aria-pressed="false">舞蹈版</button></div>
+<div class="pick" id="pick" role="group" aria-label="切換影片"><button type="button" data-v="0" aria-pressed="true">原唱版</button><button type="button" data-v="1" aria-pressed="false">翻唱版</button><button type="button" data-v="2" aria-pressed="false">史詩版</button><button type="button" data-v="3" aria-pressed="false">伴奏版</button><button type="button" data-v="4" aria-pressed="false">中文歌詞</button><button type="button" data-v="5" aria-pressed="false">舞蹈版</button></div>
 <div class="video" id="video"></div>
-<p class="tip">聽主歌和副歌的旋律在哪裡變化，跟著拍手數拍。想了解原曲的意思，看「英文歌詞」和「中文歌詞」；想找動作靈感，看「舞蹈版」。這些影片只用來熟悉節奏；練唱我們自己的歌詞，請用下方的「跟伴奏練唱」。</p>
+<p class="tip">聽主歌和副歌的旋律在哪裡變化，跟著拍手數拍。想了解原曲的意思，看「中文歌詞」；想找動作靈感，看「舞蹈版」。練習時切換到「伴奏版」，或用下方的「跟伴奏練唱」，唱我們自己的歌詞；其他影片只用來熟悉節奏。</p>
 </section>
 
 <section class="block" id="roadmap">
@@ -1005,7 +1005,7 @@ state.learned=state.learned.filter(function(x){return x!==k});if(e.target.checke
 
 /* 影片切換：要換影片，改 id 和名稱就好；link:true 是影片擁有者不允許嵌入，只放連結。放上網站後在頁面裡播放；直接開檔時 YouTube 不允許嵌入，只放連結 */
 var LINES={};SECTIONS.forEach(function(s){s.lines.forEach(function(l){LINES[l.id]=l})});
-var VIDEOS=[{id:"Zi9To04PO78",name:"The Script – Hall of Fame",note:"原唱，阿姆斯特丹現場"},{id:"kMJ-yYIlSX0",name:"LYE, lost., Pop Mage – Hall of Fame",note:"翻唱版"},{id:"LbAQ8RCVybs",name:"Hall of Fame Epic Cinematic Cover",note:"史詩風格翻唱"},{id:"3Kxf2dHlDpQ",name:"The Script – Hall of Fame",note:"原曲，附英文歌詞"},{id:"CgXqFEGBdio",name:"Hall of Fame 名人堂",note:"原曲附中文歌詞"},{id:"761WioWkQag",name:"Hall of Fame (Whole dance)",note:"參考舞蹈動作"}];
+var VIDEOS=[{id:"Zi9To04PO78",name:"The Script – Hall of Fame",note:"原唱，阿姆斯特丹現場"},{id:"kMJ-yYIlSX0",name:"LYE, lost., Pop Mage – Hall of Fame",note:"翻唱版"},{id:"LbAQ8RCVybs",name:"Hall of Fame Epic Cinematic Cover",note:"史詩風格翻唱"},{id:"Yqj8GR0Usnw",name:"Hall of Fame (Karaoke)",note:"卡拉 OK 伴奏"},{id:"CgXqFEGBdio",name:"Hall of Fame 名人堂",note:"原曲附中文歌詞"},{id:"761WioWkQag",name:"Hall of Fame (Whole dance)",note:"參考舞蹈動作"}];
 var EMBED=/^https?:$/.test(location.protocol);
 function showVideo(i){
 var v=VIDEOS[i];
