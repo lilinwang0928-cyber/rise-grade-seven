@@ -18,10 +18,14 @@
 --rapS:#edf0ff;--singS:#fff0f5;--chantS:#fff2e6;
 --hit:#ffd23f;--hittext:#231b5e;--play:#fff3bf;--ok:#0b7a53;--okS:#d8f3e6;--no:#b3261e;--noS:#fde4e1;
 --disp:"Archivo Black","Arial Black",system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root{
---bg:#130e2e;--tint:#1c1642;--surface:#251e52;--sunk:#322a66;--line:#4a4182;--text:#f1f0fc;--dim:#b7b3db;--stage:#2c2370;--stage2:#40359a;
+/* 深淺色：data-mode 是使用者按鈕選的，優先於系統設定 */
+@media(prefers-color-scheme:dark){:root:not([data-mode]):not([data-theme=light]){--bg:#130e2e;--tint:#1c1642;--surface:#251e52;--sunk:#322a66;--line:#4a4182;--text:#f1f0fc;--dim:#b7b3db;--stage:#2c2370;--stage2:#40359a;
 --rapT:#a5b5ff;--singT:#ff9dbd;--chantT:#ffb680;--rapS:#1c2257;--singS:#3d1530;--chantS:#3b2210;
 --play:#4a4218;--ok:#1a8f65;--okS:#143f38;--no:#c93a31;--noS:#53212f}}
+:root[data-mode=dark],:root:not([data-mode])[data-theme=dark]{color-scheme:dark;--bg:#130e2e;--tint:#1c1642;--surface:#251e52;--sunk:#322a66;--line:#4a4182;--text:#f1f0fc;--dim:#b7b3db;--stage:#2c2370;--stage2:#40359a;
+--rapT:#a5b5ff;--singT:#ff9dbd;--chantT:#ffb680;--rapS:#1c2257;--singS:#3d1530;--chantS:#3b2210;
+--play:#4a4218;--ok:#1a8f65;--okS:#143f38;--no:#c93a31;--noS:#53212f}
+:root[data-mode=light],:root:not([data-mode])[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;}
@@ -46,8 +50,12 @@ ul,ol{padding:0;list-style:none}
 .music{--c:var(--music);--t:var(--dim);--s:var(--sunk)}
 
 nav{position:sticky;top:0;z-index:40;background:var(--stage);color:var(--stagetext)}
-.navin{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr);padding:0 6px}
+.navin{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr) 40px 40px;padding:0 6px}
 .navin button{height:48px;font-size:14px;font-weight:700;white-space:nowrap;border-bottom:4px solid transparent;border-top:4px solid transparent}
+.navin .ico{display:grid;place-items:center;color:#fff}
+.navin .ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.navin .ico .sun{display:none}
+.navin .ico.dark .sun{display:block}.navin .ico.dark .moon{display:none}
 .navin button[aria-current]{color:#fff;border-bottom-color:var(--hit)}
 nav :focus-visible,.hero :focus-visible,.metro :focus-visible{outline-color:var(--hit);outline-offset:-3px}
 
@@ -233,11 +241,12 @@ footer{margin-top:36px;text-align:center;font-size:14px;font-weight:700}
 .dock button{min-height:44px;padding:0 14px;border-radius:8px;background:var(--stage2);font-weight:800;color:#fff;white-space:nowrap}
 .dock #stopBtn{background:var(--hit);color:var(--hittext)}
 .dock :focus-visible{outline-color:#fff}
-@media(max-width:380px){.navin button,.tools button{font-size:13px}.line{gap:9px;padding:14px 12px}.en{font-size:18px}}
+@media(max-width:380px){.navin{grid-template-columns:repeat(6,1fr) 34px 34px;padding:0 2px}.navin button,.tools button{font-size:13px}.line{gap:9px;padding:14px 12px}.en{font-size:18px}}
 @media(max-height:480px){.tools{position:static!important}.line{scroll-margin-top:56px}.sec{scroll-margin-top:60px}.navin button{height:40px}.dock>div{padding-top:5px;padding-bottom:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media print{nav,.panelx,.voice,.blkall,.blkrow,.guide,#listen,.tools,.tip,.metro,#record,.dock,.playbtn,.playall,.explain button,.submit,.link{display:none!important}body{background:#fff;color:#000;padding:0}.line{grid-template-columns:1fr 44px;break-inside:avoid;padding:6px 12px}.sec{overflow:visible}.sechead{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}section.block{margin-top:28px}.quiz li{break-inside:avoid}}
 </style>
+<script>try{var m0=(JSON.parse(localStorage.getItem("rise-grade-seven-progress-v1")||"{}")||{}).theme;if(m0==="dark"||m0==="light")document.documentElement.setAttribute("data-mode",m0)}catch(e){}</script>
 </head>
 <body>
 <nav aria-label="學習單導覽"><div class="navin">
@@ -247,6 +256,8 @@ footer{margin-top:36px;text-align:center;font-size:14px;font-weight:700}
 <button type="button" data-goto="record">錄音</button>
 <button type="button" data-goto="quiz">測驗</button>
 <button type="button" data-goto="checklist">檢查表</button>
+<button type="button" class="ico" id="themeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+<button type="button" class="ico" id="reloadBtn" aria-label="重新整理" title="重新整理"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-.7 4.5M20 4v7h-7"/></svg></button>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -375,6 +386,7 @@ footer{margin-top:36px;text-align:center;font-size:14px;font-weight:700}
 
 <div class="dock" id="dock" aria-live="polite">
 <div id="vocabBox" hidden><p><span class="w" id="vocabWord" lang="en"></span><small id="vocabPos"></small><br><span id="vocabZh"></span></p><button type="button" id="vocabPlay">▶ 聽</button><button type="button" id="vocabClose" aria-label="關閉單字說明">✕</button></div>
+<div id="askBox" hidden><p>重新整理會清除錄音，要繼續嗎？</p><button type="button" id="askYes">重新整理</button><button type="button" id="askNo">取消</button></div>
 <div id="nowBox" hidden><p id="nowText"></p><button type="button" id="stopBtn">■ 停止</button></div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zb0" viewBox="0 0 178.58 178.58"><rect y="0" width="178.58" height="178.58" rx="25.51" ry="25.51" fill="#91bce5"></rect><rect x="7.09" y="7.09" width="164.41" height="164.41" rx="23.49" ry="23.49" fill="#fff"></rect><path d="M78.07,146.19l-1.19-2.58-.52-1.19-.66-1.44-.04.02c-3.45-7.35-9.52-19.71-13.87-27.4-3.99-7.05-8.1-13.79-12.22-20.03,5.64-9.48,11.82-22.2,17.48-35.95,3.61-8.78,6.86-17.62,9.38-25.56l.9-2.82-14.49-4.6-.89,2.82c-2.4,7.56-5.5,15.99-8.95,24.38-4.47,10.87-9.23,20.94-13.79,29.23l-8.22,13.98,1.1,1.56c5.09,7.24,10.5,15.87,15.63,24.95,4.41,7.8,11.05,21.39,14.34,28.51l5.1,11.69,4.18-10.63,10.64,4.19-3.96-9.09.05-.03Z" fill="#595757"></path><path d="M146.43,149.46c-3.55-3.95-6.63-8.58-9.16-13.75l-.43-.84c-3.29-6.91-7.11-14.24-11.08-21.26-3.99-7.05-8.09-13.79-12.22-20.04,5.64-9.49,11.82-22.21,17.48-35.95,3.6-8.73,6.84-17.57,9.38-25.56l.9-2.82-14.48-4.6-.9,2.82c-2.41,7.59-5.51,16.02-8.95,24.38-4.5,10.92-9.28,21.06-13.87,29.38l-8.13,13.83,1.09,1.56c5.1,7.25,10.5,15.88,15.63,24.95,4.45,7.87,8.56,15.83,11.88,23.04l.37.81c1.21,2.69,2.27,4.85,3.32,6.8l1.6,2.98,2.74-1.98c.84-.61,1.71-.9,2.73-.91,1.94,0,4.38,1.04,7.08,3l2.39,1.74,4.23-5.8-1.6-1.78Z" fill="#595757"></path></symbol>
@@ -715,6 +727,19 @@ addEventListener("scroll",function(){if(!navWait){navWait=true;requestAnimationF
 $("nameInput").value=state.name||"";$("classInput").value=state.className||"";
 $("nameInput").addEventListener("input",function(e){state.name=e.target.value;save()});
 $("classInput").addEventListener("input",function(e){state.className=e.target.value;save()});
+
+/* 深淺版面 */
+var sysDark=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):null;
+function isDark(){var h=document.documentElement,m=h.getAttribute("data-mode")||h.getAttribute("data-theme");return m?m==="dark":!!(sysDark&&sysDark.matches)}
+function themeIcon(){var d=isDark(),t=d?"切換成淺色":"切換成深色";$("themeBtn").classList.toggle("dark",d);$("themeBtn").setAttribute("aria-label",t);$("themeBtn").title=t}
+$("themeBtn").addEventListener("click",function(){state.theme=isDark()?"light":"dark";document.documentElement.setAttribute("data-mode",state.theme);save();themeIcon()});
+if(sysDark&&sysDark.addEventListener)sysDark.addEventListener("change",themeIcon);
+if(window.MutationObserver)new MutationObserver(themeIcon).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+themeIcon();
+/* 重新整理：學習進度會留著；有錄音時先提醒 */
+$("reloadBtn").addEventListener("click",function(){if($("recList").children.length||recorder){$("askBox").hidden=false;$("askYes").focus()}else location.reload()});
+$("askYes").addEventListener("click",function(){location.reload()});
+$("askNo").addEventListener("click",function(){$("askBox").hidden=true});
 
 /* 進度光柱：一句一格，越後面越高 */
 var barN=0;
