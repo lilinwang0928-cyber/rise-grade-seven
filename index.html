@@ -89,7 +89,11 @@ h2 span{display:block;margin-top:2px;font-size:15px;font-weight:600;color:var(--
 .guide button[aria-pressed=true]{background:var(--hit);color:var(--hittext);box-shadow:none}
 .how li[data-guide]{transition:background .2s;scroll-margin:120px}
 .how li.now{background:var(--play);box-shadow:-10px 0 0 var(--play),10px 0 0 var(--play)}
-.key li{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start}
+.key li{display:grid;grid-template-columns:82px 1fr;gap:12px;align-items:start}
+button.tag{min-height:44px;width:100%}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.jump button{min-height:40px;padding:0 14px;border-radius:6px;background:var(--s);color:var(--t);font-size:15px;font-weight:700}
+@media(hover:hover){button.tag:hover{filter:brightness(1.12)}.jump button:hover{box-shadow:inset 0 0 0 2px var(--t)}}
 .tag{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:14px;line-height:1.3;padding:4px 8px;border-radius:4px;text-align:center}
 section.block{scroll-margin-top:72px}
 section.block+section.block{margin-top:48px}
@@ -332,10 +336,10 @@ footer{margin-top:36px;text-align:center;font-size:14px;font-weight:700}
 <section class="key">
 <h2>三種表演方式<span lang="en">Performance key</span></h2>
 <ul>
-<li class="rap"><span class="tag">RAP</span><span>Speak quickly with the beat.<br><span class="dim">饒舌：配合節拍快速說</span></span></li>
-<li class="sing"><span class="tag">SING</span><span>Use a melody and longer notes.<br><span class="dim">歌唱：使用旋律與較長的音</span></span></li>
-<li class="chant"><span class="tag">CHANT</span><span>Say it in rhythm.<br><span class="dim">口號：跟著節拍說</span></span></li>
-<li class="sing"><span class="tag">★<br>Chorus</span><span>The repeated “We can shine” singing section in Parts 2, 4 and 6.<br><span class="dim">副歌：第 2、4、6 部分重複的「We can shine」歌唱段</span></span></li>
+<li class="rap"><button type="button" class="tag" data-target="sec-v1" aria-label="RAP，到第一段饒舌歌詞">RAP</button><span>Speak quickly with the beat.<br><span class="dim">饒舌：配合節拍快速說</span><span class="jump"><button type="button" data-target="sec-v1">第一段</button><button type="button" data-target="sec-v2">第二段</button></span></span></li>
+<li class="sing"><button type="button" class="tag" data-target="sec-c1s" aria-label="SING，到第一次副歌歌詞">SING</button><span>Use a melody and longer notes.<br><span class="dim">歌唱：使用旋律與較長的音</span></span></li>
+<li class="chant"><button type="button" class="tag" data-target="sec-bridge" aria-label="CHANT，到橋段歌詞">CHANT</button><span>Say it in rhythm.<br><span class="dim">口號：跟著節拍說</span><span class="jump"><button type="button" data-target="sec-bridge">橋段</button><button type="button" data-target="sec-outro">尾奏</button></span></span></li>
+<li class="sing"><button type="button" class="tag" data-target="sec-c1s" aria-label="Chorus，到第一次副歌歌詞">★<br>Chorus</button><span>The repeated “We can shine” singing section in Parts 2, 4 and 6.<br><span class="dim">副歌：第 2、4、6 部分重複的「We can shine」歌唱段</span><span class="jump"><button type="button" data-target="sec-c1s">第一次</button><button type="button" data-target="sec-c2s">第二次</button><button type="button" data-target="sec-c3s">最後一次</button></span></span></li>
 </ul>
 </section>
 </div>
