@@ -949,13 +949,13 @@ var bk=e.target.getAttribute("data-blk");if(bk){blkOpen[bk]=e.target.checked;blk
 var k=e.target.getAttribute("data-learned");if(!k)return;
 state.learned=state.learned.filter(function(x){return x!==k});if(e.target.checked)state.learned.push(k);save();updateProgress()});
 
-/* 影片切換：要換影片，改 id 和名稱就好。放上網站後在頁面裡播放；直接開檔時 YouTube 不允許嵌入，只放連結 */
+/* 影片切換：要換影片，改 id 和名稱就好；link:true 是影片擁有者不允許嵌入，只放連結。放上網站後在頁面裡播放；直接開檔時 YouTube 不允許嵌入，只放連結 */
 var LINES={};SECTIONS.forEach(function(s){s.lines.forEach(function(l){LINES[l.id]=l})});
-var VIDEOS=[{id:"Zi9To04PO78",name:"The Script – Hall of Fame",note:"原唱，阿姆斯特丹現場"},{id:"kMJ-yYIlSX0",name:"LYE, lost., Pop Mage – Hall of Fame",note:"翻唱版"},{id:"LbAQ8RCVybs",name:"Hall of Fame Epic Cinematic Cover",note:"史詩風格翻唱"},{id:"t618KFLRzo8",name:"Hall of Fame 伴奏",note:"練習用"},{id:"CgXqFEGBdio",name:"Hall of Fame 名人堂",note:"原曲附中文歌詞"},{id:"761WioWkQag",name:"Hall of Fame (Whole dance)",note:"參考舞蹈動作"}];
+var VIDEOS=[{id:"Zi9To04PO78",name:"The Script – Hall of Fame",note:"原唱，阿姆斯特丹現場"},{id:"kMJ-yYIlSX0",name:"LYE, lost., Pop Mage – Hall of Fame",note:"翻唱版"},{id:"LbAQ8RCVybs",name:"Hall of Fame Epic Cinematic Cover",note:"史詩風格翻唱"},{id:"t618KFLRzo8",name:"Hall of Fame 伴奏",note:"練習用",link:true},{id:"CgXqFEGBdio",name:"Hall of Fame 名人堂",note:"原曲附中文歌詞"},{id:"761WioWkQag",name:"Hall of Fame (Whole dance)",note:"參考舞蹈動作"}];
 var EMBED=/^https?:$/.test(location.protocol);
 function showVideo(i){
 var v=VIDEOS[i];
-$("video").innerHTML=(EMBED?'<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&amp;playsinline=1" title="'+esc(v.name)+'" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':"")
+$("video").innerHTML=(EMBED&&!v.link?'<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&amp;playsinline=1" title="'+esc(v.name)+'" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':"")
 +'<a href="https://youtu.be/'+v.id+'" target="_blank" rel="noopener"><i></i><span><b lang="en">'+esc(v.name)+'</b><small>'+esc(v.note)+'，到 YouTube 播放</small></span></a>';
 each($("pick"),"button",function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-v")===i)})}
 $("pick").addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.getAttribute("aria-pressed")!=="true")showVideo(+b.getAttribute("data-v"))});
